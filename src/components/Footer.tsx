@@ -26,11 +26,6 @@ export default function Footer({ lang }: Props) {
             <Send size={14} />
             {t.tgHandle}
           </a>
-          <a
-            href="#admin"
-            aria-label="Admin"
-            className="w-2 h-2 rounded-full bg-slate-800 hover:bg-sky-500 transition-colors"
-          />
         </div>
       </div>
     </footer>

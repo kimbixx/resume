@@ -1,34 +1,7 @@
 import { jsPDF } from 'jspdf';
 import { content, Lang } from '@/data/content';
 import { pdfContent } from '@/data/pdfContent';
-import { recordDownload } from '@/lib/analytics';
-
-function detectDevice(): string {
-  const ua = navigator.userAgent;
-  if (/tablet|ipad/i.test(ua)) return 'tablet';
-  if (/mobi|android|iphone|ipod/i.test(ua)) return 'mobile';
-  return 'desktop';
-}
-
-function detectBrowser(): string {
-  const ua = navigator.userAgent;
-  if (/edg/i.test(ua)) return 'Edge';
-  if (/chrome/i.test(ua)) return 'Chrome';
-  if (/safari/i.test(ua)) return 'Safari';
-  if (/firefox/i.test(ua)) return 'Firefox';
-  return 'Other';
-}
-
-const SESSION_KEY = 'ka-session-id';
-
-function getSessionId(): string {
-  let id = localStorage.getItem(SESSION_KEY);
-  if (!id) {
-    id = crypto.randomUUID();
-    localStorage.setItem(SESSION_KEY, id);
-  }
-  return id;
-}
+import { jobDuration, jobPeriod, totalExperience } from '@/lib/experience';
 
 const DOC_W = 210; // A4 mm
 const MARGIN = 14;
@@ -169,7 +142,7 @@ async function buildResumePdf(lang: Lang): Promise<void> {
   bodyText(ctx, stackSummary, { size: 9.5, gap: 2 });
 
   // Experience
-  sectionTitle(ctx, `${t.experienceTitle} · ${t.experienceTotal}`);
+  sectionTitle(ctx, `${t.experienceTitle} · ${totalExperience(t.jobs, lang)}`);
   const pdfJobs = pdfContent[lang].jobs;
   for (let i = 0; i < t.jobs.length; i++) {
     const job = t.jobs[i];
@@ -184,11 +157,11 @@ async function buildResumePdf(lang: Lang): Promise<void> {
     setFont(ctx, 'normal');
     doc.setFontSize(9.5);
     doc.setTextColor(71, 85, 105);
-    const periodLines = doc.splitTextToSize(job.period, 28) as string[];
+    const periodLines = doc.splitTextToSize(jobPeriod(job, lang), 28) as string[];
     doc.text(periodLines, MARGIN + CONTENT_W - 28, ctx.y, { align: 'left' });
     ctx.y += 5;
 
-    bodyText(ctx, `${job.location} · ${job.duration}`, { size: 9, color: [100, 116, 139], gap: 1 });
+    bodyText(ctx, `${job.location} · ${jobDuration(job, lang)}`, { size: 9, color: [100, 116, 139], gap: 1 });
 
     bulletList(ctx, pdfJob.tasks);
 
@@ -245,13 +218,6 @@ async function buildResumePdf(lang: Lang): Promise<void> {
   for (const a of pdfContent[lang].personalAchievements) {
     bulletList(ctx, [a.label]);
   }
-
-  await recordDownload({
-    sessionId: getSessionId(),
-    lang,
-    device: detectDevice(),
-    browser: detectBrowser(),
-  });
 
   const fileName = `${t.hero.name.replace(/\s+/g, '_')}_CV.pdf`;
   doc.save(fileName);

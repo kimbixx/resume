@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, MapPin, FolderGit2, ListChecks, Trophy, Layers } from 'lucide-react';
 import { content, Lang } from '@/data/content';
+import { jobDuration, jobPeriod, totalExperience } from '@/lib/experience';
 
 interface Props {
   lang: Lang;
@@ -17,7 +18,7 @@ export default function Experience({ lang }: Props) {
       <div className="relative max-w-6xl mx-auto px-6">
         <div className="mb-12">
           <p className="text-sky-400 font-medium text-sm uppercase tracking-wider mb-2">
-            {t.experienceTotal}
+            {totalExperience(t.jobs, lang)}
           </p>
           <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">
             {t.experienceTitle}
@@ -46,9 +47,9 @@ export default function Experience({ lang }: Props) {
                       </span>
                     </div>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-400">
-                      <span>{job.period}</span>
+                      <span>{jobPeriod(job, lang)}</span>
                       <span className="text-slate-600">•</span>
-                      <span>{job.duration}</span>
+                      <span>{jobDuration(job, lang)}</span>
                       <span className="text-slate-600">•</span>
                       <span className="flex items-center gap-1">
                         <MapPin size={12} />

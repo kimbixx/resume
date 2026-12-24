@@ -1,5 +1,6 @@
 import { MapPin, Briefcase, Globe, GraduationCap, Languages, Plane } from 'lucide-react';
 import { content, Lang } from '@/data/content';
+import { totalExperience } from '@/lib/experience';
 import photo from '@/assets/images/aWTjXLL2y2WwhbMFwz8I9kcKGdlwhdXaV6twquoXcV6j_-cpDMEPJ5Rk0JM4BZyJAc-YclU7CYZf5FFGbxh0WA6e.jpg';
 
 interface Props {
@@ -10,7 +11,7 @@ export default function About({ lang }: Props) {
   const t = content[lang];
 
   const facts = [
-    { icon: Briefcase, label: lang === 'ru' ? 'Опыт' : 'Experience', value: t.experienceTotal },
+    { icon: Briefcase, label: lang === 'ru' ? 'Опыт' : 'Experience', value: totalExperience(t.jobs, lang) },
     { icon: MapPin, label: lang === 'ru' ? 'Локация' : 'Location', value: t.hero.location },
     { icon: Globe, label: lang === 'ru' ? 'Гражданство' : 'Citizenship', value: t.hero.citizenship },
     { icon: Plane, label: lang === 'ru' ? 'Релокация' : 'Relocation', value: t.hero.relocation },

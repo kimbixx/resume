@@ -51,13 +51,12 @@ export const content = {
       },
     ],
     experienceTitle: 'Опыт работы',
-    experienceTotal: '3 года 2 месяца',
     jobs: [
       {
         company: 'Группа компаний Экзон',
         role: 'Бизнес-аналитик',
-        period: 'Июль 2025 - настоящее время',
-        duration: '1 год 1 месяц',
+        start: '2025-07',
+        end: null,
         location: 'Москва',
         projects: [
           'Маршрут электронного взаимодействия пользователей по бизнес-логике в микросервисной архитектуре',
@@ -85,8 +84,8 @@ export const content = {
       {
         company: 'АО "БИОКАД"',
         role: 'Бизнес-аналитик',
-        period: 'Август 2024 - Июль 2025',
-        duration: '11 месяцев',
+        start: '2024-08',
+        end: '2025-07',
         location: 'Санкт-Петербург',
         projects: [
           'Внедрение электронной системы управления документами клинического исследования (eTMF)',
@@ -114,8 +113,8 @@ export const content = {
       {
         company: 'ООО "Плати в Пути"',
         role: 'Бизнес-аналитик',
-        period: 'Июнь 2023 - Август 2024',
-        duration: '1 год 2 месяца',
+        start: '2023-06',
+        end: '2024-08',
         location: 'Санкт-Петербург',
         projects: [
           'Разработка мобильного приложения для осуществления платежей по местоположению',
@@ -252,13 +251,12 @@ export const content = {
       },
     ],
     experienceTitle: 'Work Experience',
-    experienceTotal: '3 years 2 months',
     jobs: [
       {
         company: 'Exon Group of Companies',
         role: 'Business Analyst',
-        period: 'July 2025 - Present',
-        duration: '1 year 1 month',
+        start: '2025-07',
+        end: null,
         location: 'Moscow',
         projects: [
           'Electronic user interaction route based on business logic in a microservices architecture',
@@ -273,7 +271,8 @@ export const content = {
           'Design briefs, review of mockups',
           'Building dashboards via SQL queries with user analytics based on DB and Superset',
           'Integrations between system modules',
-          'Status model mapping, acceptance criteria, KPI metrics',
+          'Status model mapping, acceptance criteria',
+          'Defining success metrics / KPIs',
           'REST API analysis in Swagger, identifying method improvements',
         ],
         stack: 'BPMN 2.0, SQL, Miro, Outlook, YouTrack, Figma, Apache Superset, Use Case, User Story, Metric Tree, North Star Metric, MoSCoW, SMART, Perplexity, CJM, Swagger, Postman, PostgreSQL, UML, REST API',
@@ -285,8 +284,8 @@ export const content = {
       {
         company: 'BIOCAD JSC',
         role: 'Business Analyst',
-        period: 'August 2024 - July 2025',
-        duration: '11 months',
+        start: '2024-08',
+        end: '2025-07',
         location: 'Saint Petersburg',
         projects: [
           'Implementation of electronic Trial Master File system (eTMF)',
@@ -314,8 +313,8 @@ export const content = {
       {
         company: 'Pay in Transit LLC',
         role: 'Business Analyst',
-        period: 'June 2023 - August 2024',
-        duration: '1 year 2 months',
+        start: '2023-06',
+        end: '2024-08',
         location: 'Saint Petersburg',
         projects: [
           'Development of a mobile app for location-based payments',
